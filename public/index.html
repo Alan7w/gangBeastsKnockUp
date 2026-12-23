@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hot Air</title>
+<meta name="description" content="A floppy brawl for up to 10 friends, right in the browser. Punch, grab, lift, and throw each other off.">
+<meta property="og:title" content="Hot Air: come and get deflated">
+<meta property="og:description" content="A floppy brawl for up to 10 friends. Open the link, type a name, start swinging.">
+<meta property="og:image" content="card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4fb4dc">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="home">
+<canvas id="view" aria-label="The arena"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<main id="home">
+  <div class="banner">
+    <h1>Hot Air</h1>
+    <p>Punch, grab, lift, and throw your friends off.</p>
+  </div>
+  <form id="start" autocomplete="off">
+    <p id="problem" role="alert" hidden></p>
+    <div id="front">
+      <label for="name">Your name</label>
+      <input id="name" name="name" maxlength="14" placeholder="Type a name" autocomplete="nickname" spellcheck="false" enterkeyhint="go">
+      <div class="split"><span class="label">Your mascot</span><button id="shuffle" class="plain" type="button">Surprise me</button></div>
+      <div id="homeWardrobe" class="wardrobe"></div>
+      <button id="go" class="big" type="button">Play vs bots</button>
+      <div class="two">
+        <button id="left" class="big side" type="button">Host a lobby</button>
+        <button id="right" class="big side" type="button">Join a lobby</button>
+      </div>
+    </div>
+    <div id="finder" hidden>
+      <div class="split"><h2>Open lobbies</h2><button id="back" class="plain" type="button">Back</button></div>
+      <ul id="open"></ul>
+      <label for="code">Or type a code</label>
+      <div class="join">
+        <input id="code" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="4 letters" enterkeyhint="go">
+        <button id="codeGo" class="big" type="button">Join</button>
+      </div>
+    </div>
+  </form>
+</main>
+
+<aside id="lobby" aria-label="Room">
+  <header>
+    <div>
+      <h2 id="roomName">Room</h2>
+      <p id="roomNote"></p>
+    </div>
+    <button id="fold" class="plain" type="button" aria-expanded="true">Hide</button>
+  </header>
+  <button id="invite" type="button">Copy invite link</button>
+  <div class="fold">
+    <ul id="people"></ul>
+    <details id="change">
+      <summary>Change costume</summary>
+      <div id="roomWardrobe" class="wardrobe"></div>
+    </details>
+    <div class="setting" id="botRow">
+      <span id="botLabel">Bots</span>
+      <div class="stepper" role="group" aria-labelledby="botLabel">
+        <button id="fewer" type="button" aria-label="Remove a bot">&minus;</button>
+        <output id="botCount">0</output>
+        <button id="more" type="button" aria-label="Add a bot">+</button>
+      </div>
+    </div>
+    <div class="setting" id="openRow">
+      <span id="openLabel">Who can join</span>
+      <div class="choice words" id="openTo" role="group" aria-labelledby="openLabel">
+        <button type="button" value="1">Anyone</button><button type="button" value="">Invited only</button>
+      </div>
+    </div>
+    <div class="setting">
+      <span id="needLabel">Rounds to win</span>
+      <div class="choice" id="need" role="group" aria-labelledby="needLabel">
+        <button type="button" value="1">1</button><button type="button" value="2">2</button><button type="button" value="3">3</button><button type="button" value="5">5</button>
+      </div>
+    </div>
+  </div>
+  <button id="begin" class="big" type="button">Start match</button>
+</aside>
+
+<section id="hud" aria-label="Match">
+  <ul id="tags"></ul>
+  <ul id="feed" aria-live="polite"></ul>
+  <div id="shout" role="status"><strong></strong><span></span><ol id="ranks"></ol></div>
+  <p id="hint"></p>
+</section>
+
+<div id="keys" aria-label="Controls">
+  <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span>
+  <span><kbd>Space</kbd> jump</span>
+  <span><kbd>J</kbd> or click: punch, hold for a haymaker</span>
+  <span>hold <kbd>K</kbd> or right-click: grab, let go to throw</span>
+  <span>hold <kbd>E</kbd> dance</span>
+</div>
+
+<div id="touch" aria-hidden="true">
+  <div class="stick"><div class="nub"></div></div>
+  <div class="pads">
+    <button type="button" data-btn="DANCE" tabindex="-1">Dance</button>
+    <button type="button" data-btn="JUMP" tabindex="-1">Jump</button>
+    <button type="button" data-btn="GRAB" tabindex="-1">Grab</button>
+    <button type="button" data-btn="PUNCH" tabindex="-1">Punch</button>
+  </div>
+</div>
+
+<nav id="corner">
+  <button id="sound" type="button" aria-pressed="true">Sound on</button>
+  <button id="stop" type="button" hidden>End match</button>
+  <button id="leave" type="button">Leave</button>
+</nav>
+<div id="away" role="alert" hidden>Connection lost. Getting you back in…</div>
+<noscript>Hot Air needs JavaScript to run.</noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>

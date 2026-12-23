@@ -1,0 +1,21 @@
+{
+  "name": "hot-air",
+  "version": "1.0.0",
+  "description": "Hot Air: a floppy physics brawler for up to 10 inflatable tube dancers, played in the browser.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test --test-timeout=60000 --test-reporter=spec test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/bungee": "^5.3.1",
+    "three": "^0.187.0",
+    "ws": "^8.23.4"
+  }
+}
